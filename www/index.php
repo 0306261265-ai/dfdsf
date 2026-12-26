@@ -10,7 +10,7 @@ try {
 }
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi">c xzbcvxzcg
 <head><meta charset="UTF-8"><title>WS Training</title></head>
 <body>
   <h1>Môi trường luyện thi WorldSkills đã sẵn sàng</h1>
