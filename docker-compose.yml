@@ -1,0 +1,43 @@
+# Môi trường luyện thi WorldSkills Web Technologies (mô phỏng WSC2026)
+# Chạy: docker compose up -d --build   |   Dừng: docker compose down
+services:
+  web:
+    build: .
+    container_name: ws-web
+    ports:
+      - "8080:80"            # http://localhost:8080
+    volumes:
+      - ./www:/var/www/html  # đặt bài làm vào thư mục www/
+    environment:
+      DB_HOST: db
+      DB_NAME: ws_training
+      DB_USER: ws
+      DB_PASS: ws
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    container_name: ws-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ws_training
+      MYSQL_USER: ws
+      MYSQL_PASSWORD: ws
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d   # file .sql ở đây chạy khi tạo DB lần đầu
+
+  adminer:
+    image: adminer:latest
+    container_name: ws-adminer
+    ports:
+      - "8081:8080"          # http://localhost:8081 (server: db, user: ws, pass: ws)
+    depends_on:
+      - db
+
+volumes:
+  dbdata:

@@ -1,0 +1,7 @@
+# Bỏ qua file không cần đưa vào Git
+.env
+*.log
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db

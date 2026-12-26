@@ -1,0 +1,1 @@
+-- File .sql đặt ở đây sẽ được chạy khi container db khởi tạo lần đầu
